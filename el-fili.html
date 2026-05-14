@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Filibusterismo — 50-Item Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a0e08;
+    --paper: #fdf6ec;
+    --paper-dim: #ede4d2;
+    --crimson: #7a1010;
+    --crimson-lt: #a52020;
+    --gold: #b8860b;
+    --gold-lt: #d4a017;
+    --muted: #7a5c40;
+    --green: #2d6a4f;
+    --shadow: rgba(26,14,8,0.18);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body {
+    font-family:'Crimson Pro',Georgia,serif;
+    background:#1a0805;
+    background-image:
+      radial-gradient(ellipse at 20% 15%,#3a1008 0%,transparent 50%),
+      radial-gradient(ellipse at 80% 85%,#200a05 0%,transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M40 0v80M0 40h80' stroke='%23fff' stroke-opacity='0.015' stroke-width='0.5'/%3E%3C/g%3E%3C/svg%3E");
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:44px 20px 70px;
+  }
+
+  .hdr { text-align:center; margin-bottom:32px; animation:fadeDown .7s ease both; }
+  .hdr-eyebrow {
+    font-family:'Crimson Pro',serif; font-style:italic;
+    color:var(--gold-lt); font-size:.82rem; letter-spacing:.3em;
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .hdr h1 {
+    font-family:'Playfair Display',serif; font-weight:900;
+    font-size:clamp(2rem,5vw,3.1rem); color:#fdf6ec;
+    line-height:1.1; text-shadow:0 4px 28px rgba(0,0,0,.5);
+  }
+  .hdr h1 em { color:var(--gold-lt); font-style:italic; }
+  .hdr-sub { color:#9a7060; font-size:.9rem; font-style:italic; margin-top:8px; }
+  .orn { color:var(--gold); opacity:.6; font-size:1.2rem; margin:8px 0; letter-spacing:.3em; }
+
+  .diff-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(184,134,11,.15); border:1px solid rgba(184,134,11,.35);
+    color:var(--gold-lt); font-size:.72rem; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase;
+    padding:4px 14px; border-radius:99px; margin-top:10px;
+  }
+
+  .card {
+    background:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    border-radius:20px; max-width:740px; width:100%;
+    padding:40px 46px;
+    box-shadow:0 0 0 1px rgba(184,134,11,.28),0 16px 60px rgba(0,0,0,.55);
+    position:relative; animation:fadeUp .65s ease both .18s; overflow:hidden;
+  }
+  .card::before {
+    content:''; position:absolute; top:0;left:0;right:0; height:5px;
+    background:linear-gradient(90deg,var(--crimson),var(--gold),var(--crimson));
+  }
+
+  .meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .qnum { font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .slive {
+    font-size:.78rem; font-weight:600; letter-spacing:.06em;
+    background:var(--crimson); color:#fde8d8; padding:3px 13px; border-radius:99px;
+  }
+  .track { height:7px; background:var(--paper-dim); border-radius:99px; margin-bottom:22px; overflow:hidden; }
+  .fill { height:100%; background:linear-gradient(90deg,var(--crimson),var(--gold-lt)); border-radius:99px; transition:width .5s cubic-bezier(.4,0,.2,1); }
+
+  .cat-pill {
+    display:inline-block; font-size:.68rem; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase;
+    padding:3px 12px; border-radius:99px; margin-bottom:15px;
+  }
+  .cat-plot    { background:#fde8e8; color:#7a1010; }
+  .cat-char    { background:#e8f0fe; color:#1a3a6c; }
+  .cat-theme   { background:#e8f5ee; color:#1b4332; }
+
+  .qtext {
+    font-family:'Playfair Display',serif; font-size:1.14rem;
+    color:var(--ink); line-height:1.65; margin-bottom:22px; font-weight:700;
+  }
+
+  .opts { display:flex; flex-direction:column; gap:9px; margin-bottom:18px; }
+  .opt {
+    display:flex; align-items:flex-start; gap:12px;
+    background:rgba(255,255,255,.5); border:1.5px solid rgba(122,16,16,.15);
+    border-radius:11px; padding:11px 16px; cursor:pointer;
+    font-family:'Crimson Pro',serif; font-size:1rem; color:var(--ink);
+    text-align:left; line-height:1.45; transition:all .17s ease;
+  }
+  .opt:hover:not(:disabled) {
+    background:rgba(255,255,255,.92); border-color:var(--gold);
+    transform:translateX(5px); box-shadow:-3px 0 0 var(--gold);
+  }
+  .opt .ltr {
+    flex-shrink:0; width:27px;height:27px; border-radius:50%;
+    background:var(--paper-dim); border:1.5px solid rgba(122,16,16,.18);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:700; color:var(--muted);
+    margin-top:1px; transition:all .17s;
+  }
+  .opt:hover:not(:disabled) .ltr { background:var(--gold); border-color:var(--gold); color:#fff; }
+  .opt.correct { background:#e4f5ec; border-color:var(--green); box-shadow:-3px 0 0 var(--green); }
+  .opt.correct .ltr { background:var(--green); border-color:var(--green); color:#fff; }
+  .opt.wrong   { background:#fbe8e8; border-color:var(--crimson); box-shadow:-3px 0 0 var(--crimson); }
+  .opt.wrong .ltr { background:var(--crimson); border-color:var(--crimson); color:#fff; }
+  .opt:disabled { cursor:default; }
+
+  .fb { display:none; padding:12px 16px; border-radius:10px; font-size:.93rem; line-height:1.55; margin-bottom:16px; }
+  .fb.show { display:block; animation:fadeIn .3s ease; }
+  .fb.correct { background:#e4f5ec; border-left:4px solid var(--green); color:#1a4a2c; }
+  .fb.wrong   { background:#fbe8e8; border-left:4px solid var(--crimson); color:#6b1515; }
+
+  .bot { display:flex; justify-content:flex-end; }
+  .nxt {
+    background:var(--crimson); color:var(--paper); border:none; border-radius:10px;
+    padding:11px 28px; font-family:'Playfair Display',serif; font-size:.96rem;
+    font-weight:700; cursor:pointer; display:none; transition:background .2s,transform .15s;
+  }
+  .nxt:hover { background:var(--crimson-lt); transform:translateY(-1px); }
+  .nxt.show { display:block; animation:fadeIn .3s ease; }
+
+  .results { display:none; text-align:center; }
+  .results.show { display:block; animation:fadeUp .5s ease; }
+
+  .ring-wrap { position:relative; width:155px;height:155px; margin:0 auto 20px; }
+  .ring-wrap svg { transform:rotate(-90deg); }
+  .rbg { fill:none; stroke:var(--paper-dim); stroke-width:11; }
+  .rfg { fill:none; stroke:url(#rg); stroke-width:11; stroke-linecap:round;
+         stroke-dasharray:377; stroke-dashoffset:377;
+         transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+  .ring-in { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center; }
+  .rnum { font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:900; color:var(--ink); line-height:1; }
+  .rden { font-size:.82rem; color:var(--muted); }
+
+  .breakdown { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+  .bk {
+    background:rgba(122,16,16,.07); border-radius:12px; padding:12px 18px; text-align:center; min-width:100px;
+  }
+  .bk-n { font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:900; line-height:1; }
+  .bk-n.plot  { color:var(--crimson); }
+  .bk-n.char  { color:#1a3a6c; }
+  .bk-n.theme { color:#1b4332; }
+  .bk-l { font-size:.73rem; color:var(--muted); margin-top:3px; font-style:italic; }
+
+  .rtitle { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--crimson); margin-bottom:8px; font-weight:700; }
+  .rmsg { color:var(--muted); font-style:italic; font-size:.97rem; line-height:1.6; margin-bottom:24px; max-width:480px; margin-left:auto;margin-right:auto; }
+  .rbtn {
+    background:transparent; border:2px solid var(--crimson); color:var(--crimson);
+    border-radius:10px; padding:10px 30px; font-family:'Playfair Display',serif;
+    font-size:.95rem; font-weight:700; cursor:pointer; transition:all .2s; margin-bottom:28px;
+  }
+  .rbtn:hover { background:var(--crimson); color:var(--paper); }
+
+  hr.div { border:none; border-top:1px solid var(--paper-dim); margin:0 0 18px; }
+  .rev-title { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--ink); text-align:left; margin-bottom:12px; }
+  .rev-item { text-align:left; padding:9px 0; border-bottom:1px solid var(--paper-dim); font-size:.87rem; line-height:1.5; }
+  .rev-item .rq { font-weight:700; color:var(--ink); margin-bottom:3px; }
+  .ok { color:var(--green); } .bad { color:var(--crimson); }
+
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  @media(max-width:540px){.card{padding:26px 20px;}.qtext{font-size:1.02rem;}.breakdown{gap:10px;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-eyebrow">José Rizal · 1891</div>
+  <div class="orn">✦ ✦ ✦</div>
+  <h1><em>El Filibusterismo</em></h1>
+  <p class="hdr-sub">50-Item Quiz · Plot · Characters · Themes</p>
+  <div class="diff-badge">⚖️ Medium Difficulty</div>
+</div>
+
+<div class="card">
+
+  <div id="quiz">
+    <div class="meta">
+      <span class="qnum" id="qnum">Question 1 of 50</span>
+      <span class="slive" id="slive">Score: 0</span>
+    </div>
+    <div class="track"><div class="fill" id="fill" style="width:0%"></div></div>
+    <div class="cat-pill cat-plot" id="cat">Plot</div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="bot"><button class="nxt" id="nxt">Next Question →</button></div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="ring-wrap">
+      <svg width="155" height="155" viewBox="0 0 155 155">
+        <defs>
+          <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#7a1010"/>
+            <stop offset="100%" style="stop-color:#d4a017"/>
+          </linearGradient>
+        </defs>
+        <circle class="rbg" cx="77.5" cy="77.5" r="60"/>
+        <circle class="rfg" id="ring" cx="77.5" cy="77.5" r="60"/>
+      </svg>
+      <div class="ring-in">
+        <div class="rnum" id="rnum">0</div>
+        <div class="rden">out of 50</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="bk"><div class="bk-n plot" id="sp">0</div><div class="bk-l">Plot<br>/ 20 items</div></div>
+      <div class="bk"><div class="bk-n char" id="sc">0</div><div class="bk-l">Characters<br>/ 18 items</div></div>
+      <div class="bk"><div class="bk-n theme" id="st">0</div><div class="bk-l">Themes<br>/ 12 items</div></div>
+    </div>
+
+    <div class="rtitle" id="rtitle"></div>
+    <div class="rmsg" id="rmsg"></div>
+    <button class="rbtn" onclick="restart()">↺ Try Again</button>
+    <hr class="div">
+    <div class="rev-title">📋 Answer Review</div>
+    <div id="rev"></div>
+  </div>
+</div>
+
+<script>
+const Q = [
+
+  // ── PLOT (20) ──────────────────────────────────────────────
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'El Filibusterismo opens aboard a steamship on the Pasig River. Who is aboard and traveling in disguise?',
+    o:['Father Florentino, disguised as a merchant','Basilio, disguised as a student','Crisostomo Ibarra, now calling himself Simoun','Cabesang Tales, fleeing the Guardia Civil'],
+    a:2, e:'The novel opens on the steamer Tabo. Crisostomo Ibarra has reinvented himself as Simoun, a wealthy jeweler with a sinister plan to overturn Philippine colonial society.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What profession does Simoun use as his cover identity?',
+    o:['A Spanish merchant trading in silk','A wealthy jeweler and gem trader','A doctor serving the Governor-General','A civil engineer overseeing construction projects'],
+    a:1, e:'Simoun poses as a fabulously wealthy jeweler — giving him access to the colonial elite and the Governor-General himself, which he uses to manipulate events toward revolution.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'How many years have passed between the events of Noli Me Tángere and El Filibusterismo?',
+    o:['Five years','Eight years','Thirteen years','Twenty years'],
+    a:2, e:'Thirteen years have elapsed since the events of Noli. Ibarra has had time to rebuild his identity and accumulate immense wealth as Simoun.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What is Simoun\'s ultimate goal in the novel?',
+    o:['To peacefully negotiate Philippine independence with Spain','To provoke a violent revolution that will overthrow the colonial government','To rescue María Clara from the convent and flee the Philippines','To expose the corrupt friars to the Spanish authorities'],
+    a:1, e:'Simoun\'s plan is to foment chaos, destabilize colonial society, and trigger a bloody revolution — a complete reversal from the peaceful reformism of his days as Ibarra.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What do the students petition the government for in the novel?',
+    o:['The right to vote in colonial elections','The abolition of forced labor (polo y servicio)','The establishment of a Spanish-language academy','The expulsion of all Spanish friars from the Philippines'],
+    a:2, e:'A group of Filipino students petition for an Academia de Castellano — a school to teach Spanish — believing that education and language access are paths to equality. Their petition is ultimately undermined.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What happens to the students\' petition for a Spanish academy?',
+    o:['It is approved immediately by the Governor-General','It is debated for years and eventually abandoned','It is sabotaged by corrupt officials and friars who fear an educated Filipino populace','It is rejected because the students lack funds to establish the school'],
+    a:2, e:'The petition is undermined by the colonial establishment — friars and officials who view a better-educated Filipino population as a threat to their power and authority.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'Who is Cabesang Tales, and what injustice does he suffer?',
+    o:['A Manila merchant whose business is seized by the Guardia Civil','A farmer whose land is taken by the Dominican friars, pushing him toward banditry','A student expelled from school for political agitation','A fisherman whose boat is confiscated by the colonial government'],
+    a:1, e:'Cabesang Tales (Telesforo Juan de Dios) is a hardworking farmer whose land is systematically taken from him by the Dominican friars. Stripped of everything, he turns to banditry — representing the tragic consequences of agrarian injustice.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'Why does Juli go into servitude in the novel?',
+    o:['She volunteers to serve the church as a form of religious devotion','She is sold into service by her father Cabesang Tales','She enters servitude to earn money to pay her grandfather\'s ransom and secure her father\'s release','She is forced by the Guardia Civil as punishment for her family\'s debts'],
+    a:2, e:'Juli sacrifices herself by going into domestic servitude — working in the household of a friar — in order to raise the ransom needed to free her family. Her selflessness ends in tragedy.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'How does Juli die in the novel?',
+    o:['She is shot by the Guardia Civil during a raid','She dies of illness caused by overwork and malnutrition','She jumps from a window to escape the unwanted advances of Padre Camorra','She is executed after being falsely accused of sedition'],
+    a:2, e:'Rather than surrender to Padre Camorra\'s assault, Juli leaps from a window to her death, preserving her honor. Her death is one of the novel\'s most devastating indictments of the clergy\'s abuse of power.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'Which character is Basilio\'s romantic interest in El Filibusterismo?',
+    o:['Paulita Gomez','Juliana de Dios (Juli)','Sinang','María Clara'],
+    a:1, e:'Juli (Juliana de Dios) is Basilio\'s girlfriend. Her tragic fate — servitude and death — directly affects Basilio and is one of the emotional driving forces of the novel.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What event does Simoun use as the setting for his planned bombing assassination?',
+    o:['The Governor-General\'s state dinner','A high society wedding reception attended by colonial officials and the Filipino elite','The graduation ceremony of the students at the university','A Sunday Mass at the Manila Cathedral'],
+    a:1, e:'Simoun plans to place a bomb disguised as a lamp at a grand wedding reception — a gathering of both colonial officials and wealthy Filipinos — to wipe out the ruling class and ignite revolution.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What object conceals Simoun\'s bomb?',
+    o:['A jeweled music box','A decorative vase filled with explosives','A kerosene lamp with a hidden bomb mechanism','A bouquet of flowers laced with explosive powder'],
+    a:2, e:'Simoun\'s bomb is hidden inside a beautiful lamp — a piece of craftsmanship meant to function as the wedding\'s centerpiece. The lamp would trigger the explosion when its flame burned down to the fuse.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'Who foils Simoun\'s bombing plot, and why?',
+    o:['Basilio, because he discovers the plot and warns the authorities','Father Florentino, who disarms the bomb before the wedding','Isagani, who throws the lamp into the river to save Paulita Gomez','The Governor-General\'s guards, who search the premises'],
+    a:2, e:'Isagani, discovering that his beloved Paulita Gomez is inside the venue, acts impulsively and hurls the lamp into the river. The bomb detonates harmlessly in the water, collapsing Simoun\'s entire plan.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What is Isagani\'s emotional motivation for throwing the lamp into the river?',
+    o:['His belief that violence is morally wrong','His loyalty to Simoun\'s revolutionary cause','His love for Paulita Gomez, who is inside the wedding hall','His fear of being arrested as a conspirator'],
+    a:2, e:'Isagani acts out of love — a spontaneous, unplanned act to save Paulita from the explosion. His love, not ideology, stops the revolution. Rizal uses this irony to question both the plan and what drives human action.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'After the plot fails, what happens to Simoun?',
+    o:['He is arrested and publicly executed by the Spanish authorities','He escapes to Hong Kong and lives in hiding','He takes poison and flees, eventually dying at Father Florentino\'s home','He surrenders to the Governor-General and confesses everything'],
+    a:2, e:'Simoun takes poison to avoid capture and flees. He is found dying at the home of Father Florentino, a retired parish priest, where he makes his final confession before dying.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What does Father Florentino do with Simoun\'s treasure chest of jewels at the end of the novel?',
+    o:['He donates it to the Church to fund missions','He buries it for future revolutionaries to find and fund their cause','He throws it into the sea, saying the country is not yet ready for the power it represents','He turns it over to the Governor-General as evidence'],
+    a:2, e:'In the novel\'s most symbolic act, Father Florentino throws Simoun\'s jewels into the ocean. He says that when God wills the Philippines\' liberation, He will provide the means — but they must not be forged in hatred and blood.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What is the fate of Basilio during the chaos following Simoun\'s failed plot?',
+    o:['He is killed by the Guardia Civil during the crackdown','He is arrested and imprisoned by the colonial authorities','He escapes to the mountains with Cabesang Tales\' band','He flees to Europe to join the reform movement'],
+    a:1, e:'Basilio is arrested in the colonial crackdown that follows the failed bombing plot — even though he ultimately chose not to participate in Simoun\'s revolution. His imprisonment is a cruel irony of colonial justice.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'What becomes of Paulita Gomez after Isagani saves her and ruins the plot?',
+    o:['She marries Isagani out of gratitude','She enters a convent like María Clara','She marries Juanito Pelaez, abandoning Isagani for a more socially advantageous match','She flees Manila with her family'],
+    a:2, e:'Paulita chooses to marry Juanito Pelaez — a socially safer and more advantageous match — over Isagani, whose revolutionary connections make him a liability. This betrayal deepens the novel\'s bitter tone.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'In the novel, what happened to María Clara — the love of Ibarra\'s life?',
+    o:['She married a Spanish official and moved to Spain','She died of illness shortly after Noli Me Tángere','She became a nun at the Santa Clara convent, where she later dies','She is revealed to be living in exile in Hong Kong'],
+    a:2, e:'María Clara entered the convent after the events of Noli and has since died there. Her fate — and Simoun\'s inability to save her — is one of the driving forces behind his descent into vengeance.' },
+
+  { cat:'P', pill:'cat-plot', label:'Plot',
+    q:'On whom is the character of Simoun partly based philosophically, as a foil to the novelist\'s own views?',
+    o:['Andres Bonifacio, the revolutionary leader','Marcelo del Pilar, the propagandist','The path of violent revolution that Rizal himself chose NOT to take','The Spanish Governor-General of the era'],
+    a:2, e:'Simoun represents the revolutionary path — violence, vengeance, and armed uprising — that Rizal personally rejected. Simoun\'s failure is Rizal\'s artistic argument that this path leads to ruin, not liberation.' },
+
+  // ── CHARACTERS (18) ───────────────────────────────────────
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'How is Simoun best described in terms of his character arc from Noli Me Tángere?',
+    o:['A man who found peace through religion after his suffering','A peaceful reformist who became more moderate with age','An idealist who, embittered by loss and injustice, transformed into a manipulative revolutionary','A loyalist who joined the Spanish side to protect his wealth'],
+    a:2, e:'Simoun is the fallen Ibarra — his idealism destroyed by colonial injustice, the loss of María Clara, and his father\'s death. His transformation from reformist to vengeful revolutionary is the novel\'s central character study.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is Basilio\'s role in El Filibusterismo?',
+    o:['He is the leader of the student revolution against Spain','A medical student torn between joining Simoun\'s violent plot and pursuing peaceful reform','He is a spy for the colonial government who infiltrates Simoun\'s group','He is a friar who secretly supports the students\' petition'],
+    a:1, e:'Basilio, now a medical student, represents the new generation — educated but constrained. He is recruited by Simoun but ultimately hesitates, placing him at the moral center of the novel\'s debate between violence and reform.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is Isagani\'s primary characteristic that distinguishes him from the other student characters?',
+    o:['He is the most politically radical and openly advocates revolution','He is a poet and idealist who believes in peaceful reform and acts on emotion rather than strategy','He is the most educated, having studied in Spain','He is the only student character who supports the Spanish authorities'],
+    a:1, e:'Isagani is the idealistic poet — passionate, emotional, and guided by love and conscience rather than political calculation. His act of throwing the lamp is impulsive and romantic, not strategic.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What does Father Florentino represent thematically in the novel?',
+    o:['The hypocrisy of the Catholic Church in the Philippines','The voice of moral reason — genuine faith, compassion, and the argument that liberation must be earned through virtue, not revenge','The Spanish colonizer who genuinely cares for Filipinos','The ilustrado class that collaborated with the colonial system'],
+    a:1, e:'Father Florentino is Rizal\'s own moral voice in the novel. He represents authentic faith and the argument that the Philippines must develop spiritual and moral strength — not grasp for power through hatred — before it can be truly free.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is Padre Camorra\'s role in the novel and what does he represent?',
+    o:['A just friar who advocates for Filipino rights within the Church','A cruel, lustful friar who embodies the sexual and physical abuse of power by the clergy','A scholarly priest who debates the students on politics and education','A kind priest who secretly helps Cabesang Tales recover his land'],
+    a:1, e:'Padre Camorra is a licentious, aggressive friar who forces his attentions on Juli — driving her to her death. He embodies the moral corruption and sexual hypocrisy of the colonial religious establishment.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is Padre Salvi\'s continued role in El Filibusterismo?',
+    o:['He repents for his crimes in Noli and becomes an advocate for Filipino welfare','He returns as the sinister friar who continues manipulating colonial politics and persecuting the protagonists','He leaves the Philippines and returns to Spain','He becomes the personal confessor of the Governor-General'],
+    a:1, e:'Padre Salvi, the scheming antagonist of Noli, returns in El Fili as the head of the Augustinian order, still manipulating events from behind the scenes and serving colonial power.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What does the character of Cabesang Tales ultimately become?',
+    o:['A peaceful farmer who accepts his dispossession and moves to Manila','A revolutionary leader who organizes the peasants against the friars','A bandit and outlaw — Matanglawin — driven to lawlessness by the theft of his land','A government informant who betrays Simoun\'s plot'],
+    a:2, e:'Stripped of his land by the Church and his family destroyed, Cabesang Tales becomes the outlaw Matanglawin. His arc represents how colonial injustice manufactures criminals from innocent people.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'Who is Señor Pasta, and what does he represent?',
+    o:['A radical Filipino lawyer who secretly supports the revolution','A Filipino lawyer who uses his position to protect colonial interests rather than serve his own people, representing the complicit native elite','A Spanish official sympathetic to Filipino reform causes','A student leader who drafts the petition for the Spanish academy'],
+    a:1, e:'Señor Pasta is a native Filipino lawyer who sides with the colonial establishment when the students seek his help. He represents the ilustrado who has chosen personal comfort and status over solidarity with his people.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is the significance of the character Quiroga in the novel?',
+    o:['A Chinese merchant who secretly funds Simoun\'s revolution','A Chinese businessman who bribes colonial officials and collaborates with the colonial system for personal profit, satirizing opportunistic neutrality','A revolutionary spy who infiltrates the colonial government','A student who leads the petition for the Spanish academy'],
+    a:1, e:'Quiroga is a wealthy Chinese merchant who maintains good relations with the colonial powers through bribery and collaboration. Rizal uses him to satirize political opportunism and the moral cowardice of those who profit from the status quo.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is Ben-Zayb\'s role in the novel?',
+    o:['He is a revolutionary pamphleteer who writes against Spanish rule','He is a Spanish journalist who defends colonial policies and mocks Filipino aspirations, representing a servile colonial press','He is a student leader who writes the petition for the Spanish academy','He is a government censor who burns subversive literature'],
+    a:1, e:'Ben-Zayb (an anagram of Ibañez) is a Spanish journalist who uses his pen to mock Filipino intellectuals and defend colonial authority — representing the colonial media\'s role in suppressing dissent.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'How does Simoun\'s relationship with the Governor-General give him power?',
+    o:['He blackmails the Governor-General with compromising information','He serves as the Governor-General\'s trusted financial advisor and jeweler, using this closeness to manipulate colonial policy','He secretly bribes colonial officials on behalf of the Governor-General','He poses as a representative of the Spanish Crown'],
+    a:1, e:'As the Governor-General\'s favored jeweler and advisor, Simoun has extraordinary access to colonial power — he whispers into the ears of the powerful, subtly steering decisions to create the social chaos he needs for revolution.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What happens to Isagani after he throws the lamp and ruins Simoun\'s plot?',
+    o:['He is arrested and executed for terrorism','He flees to Spain and joins the Propaganda Movement','He is abandoned by Paulita but survives — alone, idealistic, and isolated','He becomes a celebrated hero of the colonial elite'],
+    a:2, e:'Isagani is left alone — Paulita marries someone else, his revolutionary connections make him a pariah, and his idealism has no outlet. He survives but is a figure of sad, isolated romanticism.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is the character of Makaraig\'s role among the students?',
+    o:['He is the most intellectual and writes the petition for the academy','He is the wealthy, well-connected student who is the public face of the students\' petition movement','He is the students\' representative who meets directly with the Governor-General','He is the student who secretly communicates with Simoun'],
+    a:1, e:'Makaraig is wealthy and socially connected, making him the visible face of the student cause. His resources and contacts give the petition its best chance of success — though it still ultimately fails.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'The character of Pecson among the students represents what perspective?',
+    o:['Optimism about Spanish-Filipino relations','Cynicism and pessimism — a belief that no reform is possible under colonial rule','Radical revolutionary ideology aligned with Simoun','Deep Catholic faith that the Church will eventually support Filipino rights'],
+    a:1, e:'Pecson is the skeptic among the students — he doubts that any petition or reform effort can succeed within the colonial system, providing a cynical counterpoint to the optimism of his peers.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What is the connection between Basilio and the previous novel, Noli Me Tángere?',
+    o:['He is the son of Elías, the revolutionary hero of the first novel','He is the orphaned son of Sisa, the madwoman, and appeared as a child in Noli Me Tángere','He is the childhood friend of Crisostomo Ibarra, mentioned briefly in Noli','He is the younger brother of María Clara'],
+    a:1, e:'Basilio is the surviving son of Sisa — the tragic madwoman of Noli Me Tángere. Readers last saw him as a grieving child burying his mother. Now, in El Fili, he is a grown medical student navigating a colonial world that destroyed his family.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'Simoun\'s character is often compared to which classic literary figure because of his disguise and plan for revenge?',
+    o:['Don Quixote, for his idealism','Hamlet, for his moral paralysis','Edmond Dantès from The Count of Monte Cristo, for his disguised return and revenge plot','Macbeth, for his ambition and moral fall'],
+    a:2, e:'Simoun\'s arc — a wronged man who returns disguised as a wealthy, powerful figure to orchestrate revenge — closely parallels Edmond Dantès in Alexandre Dumas\'s The Count of Monte Cristo, a novel Rizal admired.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'What does Juli\'s character represent thematically in the novel?',
+    o:['The power of Filipino women to resist colonial authority','The colonial elite\'s oppression of the merchant class','The Filipino woman crushed by the intersection of poverty, colonial abuse, and clerical exploitation','The strength of family bonds in resisting colonial rule'],
+    a:2, e:'Juli embodies the multiply oppressed — a woman who is poor, in love, selflessly sacrificial, and ultimately destroyed by the very clerical institution she serves. Her death is Rizal\'s most devastating portrait of how colonial power destroys the innocent.' },
+
+  { cat:'C', pill:'cat-char', label:'Characters',
+    q:'At the end of the novel, what does Father Florentino\'s speech to the dying Simoun argue?',
+    o:['That Spain must be defeated by armed force before the Philippines can be free','That violent revolution is the only path left open to Filipinos','That God did not grant Simoun success because freedom built on crime and hatred cannot endure — the Philippines must be purified through suffering and virtue','That Simoun\'s plan was sound but his execution was flawed'],
+    a:2, e:'Father Florentino\'s speech is the moral climax of the novel. He forgives Simoun but argues powerfully that a nation redeemed through violence and vengeance will not truly be free. The path must be virtue, sacrifice, and readiness — not hatred.' },
+
+  // ── THEMES (12) ────────────────────────────────────────────
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'El Filibusterismo is often called "darker" than Noli Me Tángere. What accounts for this tonal shift?',
+    o:['El Fili focuses on romance rather than politics, making it more emotionally intense','El Fili abandons satire for tragedy — there is no idealistic hero left, no reform movement to hope for, only failed revolution and death','El Fili is darker because it is set during a war','El Fili is written from the Spanish colonizers\' point of view'],
+    a:1, e:'Where Noli exposed the "social cancer" with some hope for reform, El Fili is the aftermath — Ibarra\'s idealism is dead, reform has failed, and even revolution fails. The tone is one of bitter, tragic resignation rather than reformist hope.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'What is the central argument Rizal makes through Simoun\'s failure?',
+    o:['That the Philippines was too small to defeat Spain militarily','That violent revolution built on personal vengeance and hatred cannot produce genuine, lasting freedom','That Filipino people were not brave enough to sustain a revolution','That foreign support was necessary for Philippine independence'],
+    a:1, e:'Simoun\'s failure is Rizal\'s thesis: a revolution fueled by personal revenge and hatred — rather than genuine love for country and virtue — is doomed. Father Florentino\'s speech makes this explicit in the novel\'s closing pages.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'The novel\'s title refers to a "filibuster" in the 19th-century Philippine context. What did this term mean?',
+    o:['A person who delays legislation through long speeches in a parliament','A subversive or revolutionary — someone who sought to undermine Spanish colonial rule through radical means','A pirate or smuggler operating in Philippine waters','A colonial tax collector who abused his position'],
+    a:1, e:'In 19th-century colonial Philippines, a "filibustero" was a subversive — someone the Spanish authorities branded as a dangerous revolutionary or enemy of the state. The title itself signals the novel\'s radical character.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'How does El Filibusterismo treat the theme of education?',
+    o:['Education is portrayed as useless — only armed revolution can bring change','The students\' petition shows that access to education is a battlefield; the colonial system fears an educated Filipino populace','Education is shown to be fully accessible to Filipinos under Spanish rule','The novel argues that religious education from the friars is superior to secular learning'],
+    a:1, e:'The students\' fight for an academy is a microcosm of the broader colonial dynamic: every attempt by Filipinos to access knowledge and self-improvement is undermined by authorities who fear what an educated nation might demand.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'What theme does the trajectory of Cabesang Tales\' life illustrate?',
+    o:['The futility of religious faith in the face of colonial oppression','The resilience of the Filipino farmer class','How colonial injustice — specifically the theft of land — transforms innocent, hardworking people into outlaws','The importance of education as a path out of poverty'],
+    a:2, e:'Tales begins as a diligent, law-abiding farmer. The Church\'s theft of his land step by step strips him of everything. His transformation into Matanglawin the bandit is Rizal\'s argument that the colonial system itself creates the violence it claims to suppress.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'El Filibusterismo was dedicated to GomBurZa. What was the significance of this dedication?',
+    o:['GomBurZa were three Filipino generals who died fighting the Spanish army','GomBurZa were three Filipino priests — Gómez, Burgos, and Zamora — executed by Spain in 1872, whose martyrdom Rizal credited with awakening his nationalism','GomBurZa were three ilustrado reformers who founded the Propaganda Movement','GomBurZa were three farmers who led the first major peasant revolt against Spain'],
+    a:1, e:'Fathers Mariano Gómez, José Burgos, and Jacinto Zamora were executed by garrote in 1872, falsely accused of involvement in a mutiny. Rizal dedicated El Fili to them, calling their deaths the spark of his own national consciousness.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'How does the novel portray the relationship between the Catholic Church and colonial power?',
+    o:['The Church is portrayed as the only institution genuinely protecting Filipinos from state abuse','The Church and the colonial state are shown to be mutually reinforcing pillars of oppression — each legitimizing and protecting the other','The Church is portrayed as politically neutral and focused only on spiritual matters','The novel argues that the Church secretly opposed Spanish colonial rule'],
+    a:1, e:'El Fili shows the Church and colonial government as two faces of the same oppressive system. Friars manipulate political decisions; colonial officials protect friar abuses. Together they form an interlocking cage around Filipino society.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'What does Simoun\'s jeweler persona symbolize about wealth and power under colonialism?',
+    o:['Wealth is the only path to freedom for colonized peoples','Wealth, accumulated through the colonial system, can be turned against that system — but using the master\'s tools to destroy the master\'s house ultimately fails','The Filipino elite could buy their way to equality with the Spanish colonizers','Simoun\'s wealth represents the rewards of collaboration with colonial power'],
+    a:1, e:'Simoun weaponizes wealth — the very currency of colonial power — as his tool of revolution. But Rizal suggests this is fatally compromised: you cannot build genuine liberation on a foundation made from the colonial system\'s own resources and logic.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'Why does Rizal show that both the peaceful reform path (students\' petition) and the violent path (Simoun\'s revolution) fail?',
+    o:['To argue that the Philippines should accept Spanish rule permanently','To demonstrate that the Philippines was not yet spiritually and morally prepared for genuine freedom — and that external liberation without internal transformation is hollow','To show that only foreign intervention could bring Philippine independence','To argue that only the ilustrado class was capable of leading the country'],
+    a:1, e:'Both reform and revolution fail — this is Rizal\'s most provocative argument. He believed that genuine freedom required inner transformation: Filipinos had to cultivate virtue, unity, and moral readiness before external political change could be meaningful.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'What is the significance of setting the novel\'s climax at a wedding?',
+    o:['Weddings represent the union of Filipino and Spanish cultures that Simoun wants to destroy','The wedding represents colonial society at its most festive and self-congratulatory — a perfect symbol for Simoun\'s plan to expose and destroy it at its moment of apparent triumph','Rizal chose a wedding because it was a common setting in 19th-century novels','The wedding is where Ibarra and María Clara were originally supposed to marry'],
+    a:1, e:'The wedding is a brilliant choice of setting — it gathers the colonial elite in a moment of celebration and self-satisfaction. Simoun\'s plan to bomb it is an attack on the system at its most comfortable and complacent, making the symbolic resonance powerful.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'El Filibusterismo ends with Father Florentino throwing jewels into the sea. What does the sea symbolize in this context?',
+    o:['Escape — the ocean represents the path to freedom for future generations','God\'s infinite power that will eventually bring justice without human violence','The unknown — Rizal suggesting that the future of the Philippines is unknowable','The colonial trade routes that enriched Spain at the Philippines\' expense'],
+    a:1, e:'The sea receives the tainted jewels — wealth built on suffering — and holds them until the time is right. It represents God\'s providence and the passage of time: the belief that genuine liberation will come, but only when the Filipino people are truly ready for it.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'What was Rizal\'s personal position on revolution, as reflected in El Filibusterismo?',
+    o:['He fully supported violent revolution and wrote El Fili as a call to arms','He opposed all forms of political change, believing Spain would reform on its own','He believed in peaceful reform through education and propaganda, not armed revolution — El Fili shows violent revolution failing to prove this point','He supported revolution only if led by the ilustrado class'],
+    a:2, e:'Rizal consistently opposed armed revolution throughout his life, preferring reform, education, and peaceful advocacy. El Fili\'s tragic ending — Simoun\'s failure, Juli\'s death, Basilio\'s imprisonment — is his artistic argument that violent revolution without moral foundation destroys rather than liberates.' },
+
+  { cat:'T', pill:'cat-theme', label:'Themes',
+    q:'What literary genre best describes El Filibusterismo, and why?',
+    o:['Romantic novel, because of its central love story between Simoun and María Clara','Political tragedy, because its protagonists are destroyed by the forces they challenge without achieving their goals','Comedy of manners, satirizing the social pretensions of the colonial elite','Historical fiction, because it accurately depicts documented historical events'],
+    a:1, e:'El Fili is best understood as a political tragedy. The protagonists — Simoun, Basilio, Juli, Cabesang Tales — are all destroyed by the colonial system they challenge. There are no victors, no happy endings, only the sobering final word of Father Florentino that a better day must be earned through something other than violence.' },
+];
+
+const TOTAL = Q.length;
+let cur=0, score=0, sp=0, sc=0, st=0, answered=false, ua=[];
+
+function load(){
+  const q=Q[cur];
+  document.getElementById('qnum').textContent=`Question ${cur+1} of ${TOTAL}`;
+  document.getElementById('slive').textContent=`Score: ${score}`;
+  document.getElementById('fill').style.width=`${(cur/TOTAL)*100}%`;
+  const cp=document.getElementById('cat');
+  cp.textContent=q.label; cp.className=`cat-pill ${q.pill}`;
+  document.getElementById('qtext').textContent=q.q;
+  const od=document.getElementById('opts'); od.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="ltr">${String.fromCharCode(65+i)}</span><span>${o}</span>`;
+    b.onclick=()=>pick(i);
+    od.appendChild(b);
+  });
+  document.getElementById('fb').className='fb';
+  document.getElementById('fb').textContent='';
+  const nb=document.getElementById('nxt');
+  nb.className='nxt';
+  nb.textContent=cur===TOTAL-1?'See Results ✦':'Next Question →';
+  answered=false;
+}
+
+function pick(i){
+  if(answered) return;
+  answered=true;
+  const q=Q[cur]; ua.push(i);
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.a) b.classList.add('correct');
+    else if(idx===i&&i!==q.a) b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb');
+  if(i===q.a){
+    score++;
+    if(q.cat==='P') sp++;
+    else if(q.cat==='C') sc++;
+    else st++;
+    fb.className='fb correct show';
+    fb.innerHTML=`<strong>✅ Correct!</strong> ${q.e}`;
+  } else {
+    fb.className='fb wrong show';
+    fb.innerHTML=`<strong>❌ Incorrect.</strong> ${q.e}`;
+  }
+  document.getElementById('slive').textContent=`Score: ${score}`;
+  document.getElementById('nxt').className='nxt show';
+}
+
+document.getElementById('nxt').onclick=()=>{ cur++; cur<TOTAL?load():showR(); };
+
+function showR(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('results').className='results show';
+  document.getElementById('rnum').textContent=score;
+  document.getElementById('sp').textContent=sp;
+  document.getElementById('sc').textContent=sc;
+  document.getElementById('st').textContent=st;
+  const c=2*Math.PI*60, p=score/TOTAL;
+  setTimeout(()=>{ document.getElementById('ring').style.strokeDashoffset=c-(c*p); },100);
+  let t,m;
+  if(score===50){t='🏆 Perfect — El Fili Scholar!';m='A flawless 50/50! You have mastered El Filibusterismo in plot, character, and theme. Extraordinary — Rizal would be proud!';}
+  else if(score>=42){t='🌟 Literary Ilustrado!';m='Outstanding! You have a deep and nuanced understanding of El Fili across all three dimensions. An excellent performance.';}
+  else if(score>=33){t='📚 Committed Reader!';m='Solid work! You know the novel well. Review the items you missed to sharpen your analysis of Rizal\'s masterpiece.';}
+  else if(score>=20){t='📖 Growing Student!';m='You have the foundations. Re-read El Filibusterismo with focus on character motivations and Rizal\'s thematic arguments.';}
+  else {t='🕯️ Begin the Journey!';m='Every scholar starts somewhere. Read the novel carefully and try again — El Filibusterismo rewards close, attentive reading.';}
+  document.getElementById('rtitle').textContent=t;
+  document.getElementById('rmsg').textContent=m;
+
+  const rv=document.getElementById('rev'); rv.innerHTML='';
+  Q.forEach((q,i)=>{
+    const ok=ua[i]===q.a;
+    const d=document.createElement('div'); d.className='rev-item';
+    d.innerHTML=`<div class="rq">${i+1}. [${q.label}] ${q.q}</div>
+      <div class="${ok?'ok':'bad'}">${ok?'✅ Correct: ':'❌ Your answer: '}${q.o[ua[i]]}${!ok?` | Correct: ${q.o[q.a]}`:''}</div>`;
+    rv.appendChild(d);
+  });
+}
+
+function restart(){
+  cur=0;score=0;sp=0;sc=0;st=0;answered=false;ua=[];
+  document.getElementById('results').className='results';
+  document.getElementById('quiz').style.display='block';
+  document.getElementById('ring').style.strokeDashoffset=377;
+  load();
+}
+
+load();
+</script>
+</body>
+</html>
